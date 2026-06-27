@@ -46,6 +46,24 @@ lib/
 
 ---
 
+## 💉 Inyección de Dependencias (Service Locator)
+
+El proyecto utiliza el patrón **Service Locator** para gestionar la inyección de dependencias, centralizado a través de la librería **[Get It](https://pub.dev/packages/get_it)**.
+
+### Funcionamiento
+1. **Container Global**: Se define un localizador global (usualmente nombrado como `sl` por *Service Locator*) en `lib/core/di/injection_container.dart`.
+2. **Inicialización Modular**: Cada feature tiene su propia configuración de dependencias (ej. `initJsonPlaceholder()`), las cuales se registran en el container global al iniciar la aplicación.
+3. **Tipos de Registro**:
+   - `registerFactory`: Crea una nueva instancia cada vez que se solicita (común en Providers/Blocs).
+   - `registerLazySingleton`: Crea una única instancia la primera vez que se solicita y la reutiliza (común en Repositorios y Casos de Uso).
+
+Ejemplo de uso en el código:
+```dart
+final postProvider = sl<PostProvider>();
+```
+
+---
+
 ## 🛠️ Librerías Principales
 
 - **[Provider](https://pub.dev/packages/provider)**: Gestión de estado simple y robusta.
